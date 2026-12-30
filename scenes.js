@@ -36,7 +36,7 @@ window.Scenes = (function () {
 
   /* ══════════ ٢ · بدايتنا ══════════ */
   var startAt = Date.parse(G.START_DATE);
-  var daysBig = $("#daysBig"), spanEl = $("#spanText");
+
   var dotS = $("#dotS"), dotM = $("#dotM"), dotH = $("#dotH");
 
   (function placeDots() {
@@ -86,13 +86,10 @@ window.Scenes = (function () {
   function tickSince() {
     var now = new Date();
     var ms = Math.max(0, now.getTime() - startAt);
-    var totalDays = Math.floor(ms / 86400000);
     var h = Math.floor(ms / 3600000) % 24;
     var m = Math.floor(ms / 60000) % 60;
     var s = Math.floor(ms / 1000) % 60;
-    if (daysBig) daysBig.textContent = totalDays;
-    var st = spanText(new Date(startAt), now);
-    if (spanEl && spanEl.textContent !== st) spanEl.textContent = st;
+    if (!dotS) return;
     var sa = s / 60 * 360, ma = (m + s / 60) / 60 * 360, ha = (h + m / 60) / 24 * 360;
     dotS.style.transform = "rotate(" + sa + "deg)";
     dotM.style.transform = "rotate(" + ma + "deg)";
