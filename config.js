@@ -27,8 +27,8 @@ window.GIFT = {
   CODE_WRONG: "مو هذا اليوم، جرّب مرة ثانية",
 
   GREET_DATE: "01 Jan 2027",
-  GREET_LINE: "كل سنة وأنتِ طيبة يا مي",
-  COUNT_CAPTION: "فاضل شوية والسنة تتغير",
+  GREET_LINE: "فاضل شوية والسنة تتغير",
+  COUNT_CAPTION: "عدّي معايا",
   COUNT_CAPTION_NOW: "السنة الجديدة ابتدت",
 
   START_TITLE: "بدايتنا",
