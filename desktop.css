@@ -118,9 +118,17 @@
   /* بدايتنا */
   .clock{width:min(30rem,26vw);margin:2.2rem 0 1rem}
   .since__from{font-size:1.05rem}
-  .clock__core b{font-size:clamp(3.6rem,5vw,4.6rem)}
   .since__tick{font-size:1.12rem}
   .since__span{font-size:1.02rem}
+
+  /* بقالنا مع بعض */
+  .together{max-width:32rem;grid-template-columns:repeat(6,1fr);margin-top:2.2rem}
+  .together__cell{padding:1.15rem .2rem 1rem}
+  .together__cell:nth-child(3n+1){border-inline-start:1px solid var(--line)}
+  .together__cell:nth-child(-n+3){border-block-start:0}
+  .together__cell:first-child{border-inline-start:0}
+  .together__cell b{font-size:1.9rem}
+  .together__cell span{font-size:.72rem}
 
   /* الرسالة */
   .letter{margin-top:2.2rem}
