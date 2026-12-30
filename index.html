@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06070d">
+<meta name="robots" content="noindex, nofollow">
+<title>في شي ينتظرك بين النجوم</title>
+<meta name="description" content="رسالة السنة الجديدة وصلتك">
+<meta property="og:title" content="في شي ينتظرك بين النجوم">
+<meta property="og:description" content="رسالة السنة الجديدة وصلتك">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306070d'/%3E%3Cpath d='M16 5.5 L18.4 13.6 L26.5 16 L18.4 18.4 L16 26.5 L13.6 18.4 L5.5 16 L13.6 13.6 Z' fill='%23e8c98a'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306070d'/%3E%3Cpath d='M16 5.5 L18.4 13.6 L26.5 16 L18.4 18.4 L16 26.5 L13.6 18.4 L5.5 16 L13.6 13.6 Z' fill='%23e8c98a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Almarai:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="scenes.css">
+<link rel="stylesheet" href="desktop.css">
+</head>
+<body data-state="locked">
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="burst" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ═════════ البوابة ═════════ -->
+<div class="gate" id="gate">
+  <div class="gate__inner">
+    <p class="kicker" id="introLine">رسالة السنة الجديدة وصلتك</p>
+    <h1 class="gate__title" id="codeTitle">اكتب الرمز</h1>
+    <p class="gate__hint" id="codeHint">اليوم اللي بدينا فيه</p>
+
+    <div class="pin" id="pin" role="img" aria-label="الرمز فاضي"></div>
+    <p class="gate__wrong" id="wrong" role="alert"></p>
+
+    <div class="pad" id="pad" aria-label="لوحة الأرقام"></div>
+    <p class="gate__foot" id="introTitle">في شي ينتظرك بين النجوم</p>
+  </div>
+</div>
+
+<!-- ═════════ الموقع ═════════ -->
+<main class="stage" id="stage" hidden>
+
+  <aside class="panel" aria-hidden="true">
+    <div class="panel__top">
+      <span class="mono" id="panelDate">01 · 01 · 2027</span>
+    </div>
+
+    <div class="panel__art">
+      <svg viewBox="0 0 400 400" class="art" id="artSvg">
+        <defs>
+          <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f3d9a4" stop-opacity=".95"/>
+            <stop offset="1" stop-color="#c99a54" stop-opacity=".45"/>
+          </linearGradient>
+        </defs>
+        <g class="art__ticks" id="artTicks"></g>
+        <circle class="art__ring art__ring--1" cx="200" cy="200" r="150"/>
+        <circle class="art__ring art__ring--2" cx="200" cy="200" r="118"/>
+        <circle class="art__ring art__ring--3" cx="200" cy="200" r="86"/>
+        <circle class="art__prog" id="artProg" cx="200" cy="200" r="150" pathLength="1"/>
+        <g class="art__star" id="artStar">
+          <path d="M200 176 L207.6 191.4 L224 193.6 L212 205.2 L214.8 221.6 L200 213.8 L185.2 221.6 L188 205.2 L176 193.6 L192.4 191.4 Z"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="panel__bottom">
+      <nav class="dots" id="dots" aria-label="الأقسام"></nav>
+    </div>
+  </aside>
+
+  <div class="flow" id="flow">
+
+    <!-- ١ · التهنئة والعد التنازلي -->
+    <section class="scene scene--hello" id="s-hello" data-name="البداية">
+      <div class="wrap">
+        <p class="kicker">رسالة السنة الجديدة</p>
+        <h2 class="big-date" id="greetDate" dir="ltr">01 Jan 2027</h2>
+        <p class="greet" id="greetLine">كل عام وأنتِ بخير يا مي</p>
+
+        <div class="count" id="count" role="timer" aria-label="الوقت الفاضل لأول دقيقة من السنة الجديدة">
+          <div class="count__cell"><b id="cD">00</b><span>يوم</span></div>
+          <i class="count__sep" aria-hidden="true"></i>
+          <div class="count__cell"><b id="cH">00</b><span>ساعة</span></div>
+          <i class="count__sep" aria-hidden="true"></i>
+          <div class="count__cell"><b id="cM">00</b><span>دقيقة</span></div>
+          <i class="count__sep" aria-hidden="true"></i>
+          <div class="count__cell"><b id="cS">00</b><span>ثانية</span></div>
+        </div>
+        <p class="count__label" id="countLabel">ينفتح أول دقيقة من السنة الجديدة</p>
+
+        <button class="cue" type="button" data-next aria-label="كمّل لتحت">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v14M5.5 12.5 12 19l6.5-6.5"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ٢ · بدايتنا -->
+    <section class="scene scene--since" id="s-since" data-name="بدايتنا">
+      <div class="wrap">
+        <p class="kicker">من أول يوم</p>
+        <h2 class="h2" id="startTitle">بدايتنا</h2>
+        <p class="since__from"><span id="startLine">سوا من</span> <bdi class="num" id="startDate">1-12-2023</bdi></p>
+
+        <div class="clock" id="clock">
+          <svg class="clock__rings" viewBox="0 0 300 300" aria-hidden="true">
+            <g id="tickMarks"></g>
+            <circle class="cr cr--1" cx="150" cy="150" r="132"/>
+            <circle class="cr cr--2" cx="150" cy="150" r="103"/>
+            <circle class="cr cr--3" cx="150" cy="150" r="74"/>
+            <g class="orbit-dot" id="dotS"><circle r="2.6"/></g>
+            <g class="orbit-dot orbit-dot--b" id="dotM"><circle r="3.2"/></g>
+            <g class="orbit-dot orbit-dot--c" id="dotH"><circle r="4"/></g>
+          </svg>
+          <div class="clock__core">
+            <b id="daysBig">0</b>
+            <span>يوم</span>
+          </div>
+        </div>
+
+        <p class="since__tick">
+          و <bdi id="tickH">0</bdi> ساعة
+          و <bdi id="tickM">0</bdi> دقيقة
+          و <bdi id="tickS">0</bdi> ثانية
+        </p>
+        <p class="since__span" id="spanText"></p>
+        <p class="since__line" id="sinceLine">ومن يومها وأنا بعدّ</p>
+      </div>
+    </section>
+
+    <!-- ٣ · الرسالة -->
+    <section class="scene scene--letter" id="s-letter" data-name="رسالتي لك">
+      <div class="wrap">
+        <p class="kicker">رسالة</p>
+        <h2 class="h2" id="letterTitle">رسالتي لك</h2>
+        <article class="letter" id="letter"></article>
+        <div class="sign" id="sign">
+          <svg viewBox="0 0 120 40" aria-hidden="true" class="sign__line"><path d="M4 20h44M72 20h44"/></svg>
+          <svg viewBox="0 0 24 22" aria-hidden="true" class="sign__heart">
+            <path d="M12 20.5C12 20.5 2 14.3 2 8.1 2 5 4.3 2.6 7.2 2.6c2 0 3.7 1.1 4.8 2.9 1.1-1.8 2.8-2.9 4.8-2.9C19.7 2.6 22 5 22 8.1c0 6.2-10 12.4-10 12.4z"/>
+          </svg>
+          <svg viewBox="0 0 120 40" aria-hidden="true" class="sign__line"><path d="M4 20h44M72 20h44"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ٤ · النجوم -->
+    <section class="scene scene--stars" id="s-stars" data-name="تدري؟">
+      <div class="wrap">
+        <p class="kicker">النجوم</p>
+        <h2 class="h2" id="heartTitle">تدري؟</h2>
+        <p class="hint" id="heartHint">المس النجمة اللي تلمع</p>
+
+        <svg class="const" id="const" viewBox="0 0 320 290" role="group" aria-label="قلب من عشر نجوم"></svg>
+        <div class="say" id="say" aria-live="polite"><span></span></div>
+      </div>
+    </section>
+
+    <!-- ٥ · النجوم بتعزف -->
+    <section class="scene scene--harp" id="s-harp" data-name="نغمة">
+      <div class="wrap">
+        <p class="kicker">جرّبي</p>
+        <h2 class="h2" id="harpTitle">المس النجوم</h2>
+        <p class="hint" id="harpHint">كل نجمة ليها نغمة</p>
+        <div class="harp" id="harp"></div>
+      </div>
+    </section>
+
+    <!-- ٦ · الأمنية -->
+    <section class="scene scene--wish" id="s-wish" data-name="أمنية">
+      <div class="wrap">
+        <p class="kicker">أمنية</p>
+        <h2 class="h2" id="wishTitle">اكتب أمنيتك</h2>
+        <p class="hint" id="wishHint">النجوم بتحققها لو قلتها بصوت واطي</p>
+
+        <form class="wish" id="wishForm" autocomplete="off">
+          <label class="wish__label" id="wishLabel" for="wishInput">أمنيتي للسنة الجديدة</label>
+          <input class="wish__input" id="wishInput" type="text" maxlength="90" placeholder="اكتب هنا…">
+          <button class="btn" type="submit" id="wishBtn">طلّعها للسما</button>
+        </form>
+        <div class="lanterns" id="lanterns" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ٧ · الأغنية -->
+    <section class="scene scene--song" id="s-song" data-name="أغنية لك">
+      <div class="wrap">
+        <p class="kicker">موسيقى</p>
+        <h2 class="h2" id="songTitle">أغنية لك</h2>
+
+        <div class="song" id="song">
+          <div class="song__stage" id="songStage">
+            <button class="song__poster" id="songPoster" type="button" aria-label="شغّل الأغنية">
+              <span class="song__aura" aria-hidden="true"></span>
+              <span class="song__caption">
+                <b class="song__title" id="songName">تملي معاك</b>
+                <span class="song__artist" id="songArtist">عمرو دياب</span>
+              </span>
+              <svg class="song__moon" viewBox="0 0 200 200" aria-hidden="true">
+                <defs>
+                  <radialGradient id="moonG" cx="35%" cy="30%" r="75%">
+                    <stop offset="0" stop-color="#fff3d6"/>
+                    <stop offset=".55" stop-color="#f0cd8f"/>
+                    <stop offset="1" stop-color="#b07d3c"/>
+                  </radialGradient>
+                  <mask id="moonMask">
+                    <rect width="200" height="200" fill="#000"/>
+                    <circle cx="100" cy="100" r="62" fill="#fff"/>
+                    <circle cx="128" cy="80" r="54" fill="#000"/>
+                  </mask>
+                </defs>
+                <circle cx="100" cy="100" r="62" fill="url(#moonG)" mask="url(#moonMask)"/>
+                <g fill="#000" opacity=".08">
+                  <circle cx="78" cy="88" r="7"/><circle cx="86" cy="118" r="4.5"/><circle cx="64" cy="108" r="3"/>
+                </g>
+              </svg>
+              <span class="song__play" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg>
+              </span>
+            </button>
+            <div class="song__embed" id="songEmbed" hidden><div id="ytHost"></div></div>
+          </div>
+
+          <div class="player" id="player">
+            <button class="player__play" id="play" type="button" aria-label="شغّل">
+              <svg class="ico ico--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
+              <svg class="ico ico--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 5h2.6v14H8.4zM13 5h2.6v14H13z"/></svg>
+            </button>
+            <div class="player__bar" id="bar" role="slider" tabindex="0" aria-label="موضع الأغنية" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="player__fill" id="fill"></span>
+              <span class="player__knob" id="knob"></span>
+            </div>
+            <div class="player__time"><bdi id="tNow">0:00</bdi><span>/</span><bdi id="tAll">4:20</bdi></div>
+          </div>
+        </div>
+
+        <p class="hint hint--song" id="songHint">شغّلها والقمر يدور لك</p>
+      </div>
+    </section>
+
+    <!-- ٨ · الختام -->
+    <section class="scene scene--end" id="s-end" data-name="الختام">
+      <div class="wrap">
+        <p class="kicker">وفي الآخر</p>
+        <h2 class="h2" id="endTitle">نجمة أخيرة</h2>
+
+        <button class="env" id="env" type="button" aria-expanded="false" aria-controls="endcard">
+          <svg viewBox="0 0 220 150" aria-hidden="true" class="env__svg">
+            <rect x="6" y="6" width="208" height="138" rx="10" class="env__body"/>
+            <path d="M6 16 L110 88 L214 16" class="env__flap"/>
+            <path d="M6 144 L84 82 M214 144 L136 82" class="env__fold"/>
+            <g class="env__seal">
+              <circle cx="110" cy="96" r="21"/>
+              <path d="M110 83.5 L112.6 93.4 L122.5 96 L112.6 98.6 L110 108.5 L107.4 98.6 L97.5 96 L107.4 93.4 Z"/>
+            </g>
+          </svg>
+          <span class="env__hint" id="envHint">افتح الظرف</span>
+        </button>
+
+        <div class="endcard" id="endcard" hidden>
+          <p class="endcard__line" id="endLine">أنا مش عايز حاجة من السنة الجديدة.</p>
+          <p class="endcard__big" id="endLine2">إنتِ كفاية.</p>
+          <p class="endcard__sign" id="endName">Mai Mamdouh</p>
+          <button class="btn btn--ghost" type="button" id="again">من الأول تاني</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+
+
+<script src="config.js"></script>
+<script src="sky.js"></script>
+<script src="burst.js"></script>
+<script src="audio.js"></script>
+<script src="scenes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
