@@ -100,7 +100,7 @@
   .scene--letter .wrap{max-width:36rem}
   .scene--end .wrap{max-width:34rem}
 
-  .kicker{font-size:.74rem;letter-spacing:.4em}
+  .kicker{font-size:.8rem;letter-spacing:0}
   .h2{font-size:clamp(2.4rem,3.3vw,3.2rem);line-height:1.5;margin-top:.6rem}
   .hint{font-size:1.06rem;max-width:30rem}
 
