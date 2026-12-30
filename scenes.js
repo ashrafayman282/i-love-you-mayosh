@@ -326,25 +326,19 @@ window.Scenes = (function () {
     });
   }
 
-  /* ══════════ ٧ · الأغنية (مشغّل يوتيوب الرسمي) ══════════ */
+  /* ══════════ ٧ · الأغنية (ملف صوت على الموقع، من غير مشغّل يوتيوب) ══════════ */
   var fillEl = $("#fill"), knobEl = $("#knob"), barEl = $("#bar"), tNow = $("#tNow"), tAll = $("#tAll");
-  var playerEl = $("#player"), songEl = $("#song"), posterEl = $("#songPoster"), embedEl = $("#songEmbed");
-  var ytPlayer = null, ytReady = false, apiRequested = false, ticker = 0, failed = false;
+  var playerEl = $("#player"), songEl = $("#song"), posterEl = $("#songPoster");
+  var audioEl = null, ticker = 0, failed = false;
 
   function mmss(t) {
     t = Math.max(0, Math.floor(t || 0));
     return Math.floor(t / 60) + ":" + pad2(t % 60);
   }
 
-  function ytState() {
-    try { return ytPlayer && ytReady ? ytPlayer.getPlayerState() : -1; } catch (e) { return -1; }
-  }
-
   function paintProgress() {
-    var d = 0, c = 0;
-    try {
-      if (ytPlayer && ytReady) { d = ytPlayer.getDuration() || 0; c = ytPlayer.getCurrentTime() || 0; }
-    } catch (e) {}
+    var d = audioEl && isFinite(audioEl.duration) ? audioEl.duration : 0;
+    var c = audioEl ? audioEl.currentTime || 0 : 0;
     var p = d ? Math.min(1, c / d) : 0;
     if (fillEl) fillEl.style.width = (p * 100).toFixed(2) + "%";
     if (knobEl) knobEl.style.left = (p * 100).toFixed(2) + "%";
@@ -356,100 +350,70 @@ window.Scenes = (function () {
   function setPlaying(on) {
     if (songEl) songEl.classList.toggle("is-playing", on);
     if (playerEl) playerEl.classList.toggle("is-playing", on);
+    var btn = $("#play");
+    if (btn) btn.setAttribute("aria-label", on ? "وقّفي الأغنية" : "شغّلي الأغنية");
   }
 
-  function plainEmbed() {
-    if (failed) return;
-    failed = true;
-    if (!embedEl) return;
-    embedEl.hidden = false;
-    embedEl.innerHTML = "";
-    var f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + G.SONG_YT +
-      "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
-    f.title = (G.SONG_NAME || "") + " — " + (G.SONG_ARTIST || "");
-    f.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
-    f.setAttribute("allowfullscreen", "");
-    embedEl.appendChild(f);
-    if (posterEl) posterEl.hidden = true;
-    setPlaying(true);
-  }
-
-  function loadApi(cb) {
-    if (window.YT && window.YT.Player) { cb(); return; }
-    var prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = function () {
-      if (typeof prev === "function") { try { prev(); } catch (e) {} }
-      cb();
-    };
-    if (!apiRequested) {
-      apiRequested = true;
-      var tag = document.createElement("script");
-      tag.src = "https://www.youtube.com/iframe_api";
-      tag.onerror = plainEmbed;
-      document.head.appendChild(tag);
-    }
-    setTimeout(function () { if (!(window.YT && window.YT.Player)) plainEmbed(); }, 7000);
+  function buildAudio() {
+    if (audioEl) return audioEl;
+    if (failed || !G.SONG_URL) return null;
+    var a = document.createElement("audio");
+    a.preload = "metadata";
+    a.src = G.SONG_URL;
+    a.setAttribute("playsinline", "");
+    a.style.display = "none";
+    a.addEventListener("loadedmetadata", paintProgress);
+    a.addEventListener("timeupdate", paintProgress);
+    a.addEventListener("play", function () { setPlaying(true); });
+    a.addEventListener("pause", function () { setPlaying(false); });
+    a.addEventListener("ended", function () { setPlaying(false); paintProgress(); });
+    a.addEventListener("error", function () {
+      failed = true; setPlaying(false);
+      if (playerEl) playerEl.classList.add("is-quiet");
+    });
+    document.body.appendChild(a);
+    audioEl = a;
+    return a;
   }
 
   function startSong() {
-    if (failed) return;
-    if (ytPlayer) { if (ytReady) { try { ytPlayer.playVideo(); } catch (e) {} } return; }
-    if (embedEl) embedEl.hidden = false;
-    if (posterEl) posterEl.hidden = true;
-    setPlaying(true);
-    loadApi(function () {
-      if (ytPlayer || failed) return;
-      try {
-        ytPlayer = new window.YT.Player("ytHost", {
-          videoId: G.SONG_YT,
-          playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1, origin: location.origin },
-          events: {
-            onReady: function (e) { ytReady = true; try { e.target.playVideo(); } catch (err) {} paintProgress(); },
-            onStateChange: function (e) { setPlaying(e.data === 1); paintProgress(); },
-            onError: plainEmbed
-          }
-        });
-      } catch (e) { plainEmbed(); }
-      window.__ytPlayer = ytPlayer;
-    });
+    var a = buildAudio();
+    if (!a) return;
+    var p = a.play();
+    if (p && p.catch) p.catch(function () { setPlaying(false); });
   }
 
   function toggleSong() {
-    if (failed) return;
-    if (!ytPlayer) { startSong(); return; }
-    if (!ytReady) return;
-    var st = ytState();
-    if (st === 1) { try { ytPlayer.pauseVideo(); } catch (e) {} }
-    else { try { ytPlayer.playVideo(); } catch (e) {} }
+    var a = audioEl || buildAudio();
+    if (!a) return;
+    if (a.paused) startSong(); else a.pause();
+  }
+
+  function seekTo(p) {
+    if (!audioEl || !isFinite(audioEl.duration) || !audioEl.duration) { startSong(); return; }
+    audioEl.currentTime = Math.min(audioEl.duration - 1, Math.max(0, p * audioEl.duration));
+    paintProgress();
   }
 
   function initSong() {
-    if (!G.SONG_YT) return;
-    if (posterEl) posterEl.addEventListener("click", startSong);
+    if (!G.SONG_URL) return;
+    if (posterEl) posterEl.addEventListener("click", function () {
+      if (audioEl && !audioEl.paused) audioEl.pause(); else startSong();
+    });
     if (playerEl) {
       var btn = $("#play");
       if (btn) btn.addEventListener("click", toggleSong);
     }
     if (barEl) {
-      var seekTo = function (clientX) {
-        if (!ytPlayer || !ytReady) { startSong(); return; }
+      barEl.addEventListener("click", function (e) {
         var r = barEl.getBoundingClientRect();
-        var p = Math.min(0.999, Math.max(0, (clientX - r.left) / r.width));
-        var d = 0;
-        try { d = ytPlayer.getDuration() || 0; } catch (e) {}
-        if (d) { try { ytPlayer.seekTo(p * d, true); } catch (e) {} }
-        paintProgress();
-      };
-      barEl.addEventListener("click", function (e) { seekTo(e.clientX); });
+        seekTo(Math.min(0.999, Math.max(0, (e.clientX - r.left) / r.width)));
+      });
       barEl.addEventListener("keydown", function (e) {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
         e.preventDefault();
-        if (!ytPlayer || !ytReady) return;
-        var d = 0, c = 0;
-        try { d = ytPlayer.getDuration() || 0; c = ytPlayer.getCurrentTime() || 0; } catch (err) {}
-        if (!d) return;
-        try { ytPlayer.seekTo(Math.min(d - 1, Math.max(0, c + (e.key === "ArrowRight" ? 5 : -5))), true); } catch (err) {}
+        if (!audioEl || !isFinite(audioEl.duration)) return;
+        audioEl.currentTime = Math.min(audioEl.duration - 1, Math.max(0, audioEl.currentTime + (e.key === "ArrowRight" ? 5 : -5)));
         paintProgress();
       });
     }
@@ -477,6 +441,23 @@ window.Scenes = (function () {
 
   /* ══════════ تشغيل ══════════ */
   function start() {
+    if (!reduce) {
+      document.documentElement.classList.add("motion");
+      var scs = document.querySelectorAll(".scene");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("in"); });
+        }, { rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
+        for (var si = 0; si < scs.length; si++) io.observe(scs[si]);
+      } else {
+        for (var sj = 0; sj < scs.length; sj++) scs[sj].classList.add("in");
+      }
+      setTimeout(function () {
+        for (var sk = 0; sk < scs.length; sk++) {
+          if (scs[sk].getBoundingClientRect().top < innerHeight) scs[sk].classList.add("in");
+        }
+      }, 1400);
+    }
     tickCount();
     tickSince();
     tickTogether();
