@@ -363,14 +363,9 @@ input{font:inherit;color:inherit}
 .orbit-dot--c circle{fill:var(--rose);opacity:.9}
 .orbit-dot{transform-origin:150px 150px}
 
-.clock__core{position:relative;display:flex;flex-direction:column;align-items:center;gap:0}
-.clock__core b{
-  font-family:'Amiri',serif;font-weight:700;
-  font-size:clamp(3.1rem,15vw,4rem);line-height:1.05;
-  color:#fff8ec;font-variant-numeric:tabular-nums;
-  text-shadow:0 0 44px rgba(232,201,138,.3);
-}
-.clock__core span{font-size:.9rem;color:var(--muted);margin-top:.2rem}
+.clock__core{position:relative;display:grid;place-items:center;width:46%;aspect-ratio:1}
+.clock__star{width:34%;height:34%;fill:var(--gold);filter:drop-shadow(0 0 18px rgba(232,201,138,.55));animation:starBeat 6s ease-in-out infinite}
+@keyframes starBeat{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.12);opacity:1}}
 .clock::before{
   content:"";position:absolute;inset:16%;border-radius:50%;
   background:radial-gradient(circle,rgba(232,201,138,.10),transparent 68%);
@@ -852,7 +847,6 @@ input{font:inherit;color:inherit}
   /* بدايتنا */
   .clock{width:min(30rem,26vw);margin:2.2rem 0 1rem}
   .since__from{font-size:1.05rem}
-  .clock__core b{font-size:clamp(3.6rem,5vw,4.6rem)}
   .since__tick{font-size:1.12rem}
   .since__span{font-size:1.02rem}
 
@@ -1005,12 +999,12 @@ input{font:inherit;color:inherit}
             <g class="orbit-dot orbit-dot--c" id="dotH"><circle r="4"/></g>
           </svg>
           <div class="clock__core">
-            <b id="daysBig">0</b>
-            <span>يوم</span>
+            <svg class="clock__star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 1.2 L14.7 9.3 L22.8 12 L14.7 14.7 L12 22.8 L9.3 14.7 L1.2 12 L9.3 9.3 Z"/>
+            </svg>
           </div>
         </div>
 
-        <p class="since__span" id="spanText"></p>
         <p class="since__line" id="sinceLine">ومن يومها وأنا بعدّ</p>
       </div>
     </section>
@@ -1629,7 +1623,7 @@ window.Scenes = (function () {
 
   /* ══════════ ٢ · بدايتنا ══════════ */
   var startAt = Date.parse(G.START_DATE);
-  var daysBig = $("#daysBig"), spanEl = $("#spanText");
+
   var dotS = $("#dotS"), dotM = $("#dotM"), dotH = $("#dotH");
 
   (function placeDots() {
@@ -1679,13 +1673,10 @@ window.Scenes = (function () {
   function tickSince() {
     var now = new Date();
     var ms = Math.max(0, now.getTime() - startAt);
-    var totalDays = Math.floor(ms / 86400000);
     var h = Math.floor(ms / 3600000) % 24;
     var m = Math.floor(ms / 60000) % 60;
     var s = Math.floor(ms / 1000) % 60;
-    if (daysBig) daysBig.textContent = totalDays;
-    var st = spanText(new Date(startAt), now);
-    if (spanEl && spanEl.textContent !== st) spanEl.textContent = st;
+    if (!dotS) return;
     var sa = s / 60 * 360, ma = (m + s / 60) / 60 * 360, ha = (h + m / 60) / 24 * 360;
     dotS.style.transform = "rotate(" + sa + "deg)";
     dotM.style.transform = "rotate(" + ma + "deg)";
