@@ -216,8 +216,8 @@ window.Scenes = (function () {
     var d = "";
     for (var k = 0; k < n; k++) {
       var t = n === 1 ? 0.5 : k / (n - 1);
-      var x = 7 + t * 86;
-      var y = 78 - Math.sin(t * Math.PI) * 40 + (k % 2 ? 2.6 : -2.2);
+      var x = 8 + t * 84;
+      var y = 66 - Math.sin(t * Math.PI) * 34 + (k % 2 ? 2.6 : -2.2);
       d += (k ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1) + " ";
     }
     pth.setAttribute("d", d);
@@ -226,8 +226,8 @@ window.Scenes = (function () {
 
     for (var i = 0; i < n; i++) {
       var tt = n === 1 ? 0.5 : i / (n - 1);
-      var px = 7 + tt * 86;
-      var py = 78 - Math.sin(tt * Math.PI) * 40 + (i % 2 ? 2.6 : -2.2);
+      var px = 8 + tt * 84;
+      var py = 66 - Math.sin(tt * Math.PI) * 34 + (i % 2 ? 2.6 : -2.2);
       var b = document.createElement("button");
       b.type = "button";
       b.className = "harp__star";
