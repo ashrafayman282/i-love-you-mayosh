@@ -28,7 +28,7 @@ window.Scenes = (function () {
     }
     var sec = Math.floor(left / 1000);
     var d = Math.floor(sec / 86400);
-    cD.textContent = d;
+    cD.textContent = d < 10 ? "0" + d : String(d);
     cH.textContent = pad2(Math.floor(sec / 3600) % 24);
     cM.textContent = pad2(Math.floor(sec / 60) % 60);
     cS.textContent = pad2(sec % 60);
@@ -36,7 +36,7 @@ window.Scenes = (function () {
 
   /* ══════════ ٢ · بدايتنا ══════════ */
   var startAt = Date.parse(G.START_DATE);
-  var daysBig = $("#daysBig"), tickH = $("#tickH"), tickM = $("#tickM"), tickS = $("#tickS"), spanEl = $("#spanText");
+  var daysBig = $("#daysBig"), spanEl = $("#spanText");
   var dotS = $("#dotS"), dotM = $("#dotM"), dotH = $("#dotH");
 
   (function placeDots() {
@@ -90,12 +90,9 @@ window.Scenes = (function () {
     var h = Math.floor(ms / 3600000) % 24;
     var m = Math.floor(ms / 60000) % 60;
     var s = Math.floor(ms / 1000) % 60;
-    daysBig.textContent = totalDays;
-    tickH.textContent = h;
-    tickM.textContent = m;
-    tickS.textContent = s;
+    if (daysBig) daysBig.textContent = totalDays;
     var st = spanText(new Date(startAt), now);
-    if (spanEl.textContent !== st) spanEl.textContent = st;
+    if (spanEl && spanEl.textContent !== st) spanEl.textContent = st;
     var sa = s / 60 * 360, ma = (m + s / 60) / 60 * 360, ha = (h + m / 60) / 24 * 360;
     dotS.style.transform = "rotate(" + sa + "deg)";
     dotM.style.transform = "rotate(" + ma + "deg)";
@@ -128,6 +125,32 @@ window.Scenes = (function () {
     }
     var sign = $("#sign");
     if (wi >= words.length && sign) sign.classList.add("in");
+  }
+
+  /* ══════════ ٣ · بقالنا مع بعض ══════════ */
+  var tY = $("#tY"), tMo = $("#tMo"), tD = $("#tD"), tH = $("#tH"), tMi = $("#tMi"), tS = $("#tS");
+  var fromDate = new Date(Date.parse(G.START_DATE));
+
+  function tickTogether() {
+    if (!tY) return;
+    var now = new Date();
+    var y = now.getFullYear() - fromDate.getFullYear();
+    var mo = now.getMonth() - fromDate.getMonth();
+    var d = now.getDate() - fromDate.getDate();
+    var h = now.getHours() - fromDate.getHours();
+    var mi = now.getMinutes() - fromDate.getMinutes();
+    var se = now.getSeconds() - fromDate.getSeconds();
+    if (se < 0) { se += 60; mi--; }
+    if (mi < 0) { mi += 60; h--; }
+    if (h < 0) { h += 24; d--; }
+    if (d < 0) { mo--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+    if (mo < 0) { y--; mo += 12; }
+    tY.textContent = y;
+    tMo.textContent = mo;
+    tD.textContent = d;
+    tH.textContent = h;
+    tMi.textContent = mi;
+    tS.textContent = se < 10 ? "0" + se : se;
   }
 
   /* ══════════ ٤ · النجوم ══════════ */
@@ -435,7 +458,8 @@ window.Scenes = (function () {
   function start() {
     tickCount();
     tickSince();
-    setInterval(function () { tickCount(); tickSince(); }, 250);
+    tickTogether();
+    setInterval(function () { tickCount(); tickSince(); tickTogether(); }, 250);
     buildLetter();
     buildConst();
     buildHarp();
