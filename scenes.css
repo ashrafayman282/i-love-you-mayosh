@@ -33,7 +33,7 @@
 
 /* ══════════════ ١ · التهنئة والعد التنازلي ══════════════ */
 .big-date{
-  font-family:'Aref Ruqaa',serif;font-weight:400;
+  font-family:'Amiri',serif;font-weight:400;
   font-size:clamp(1.9rem,8.4vw,2.6rem);
   line-height:1.5;color:var(--gold-hi);
   letter-spacing:.06em;direction:ltr;
@@ -42,7 +42,7 @@
 }
 .big-date span{color:rgba(232,201,138,.42);margin:0 .1em;font-size:.8em}
 .greet{
-  font-family:'Aref Ruqaa',serif;font-weight:700;
+  font-family:'Amiri',serif;font-weight:700;
   font-size:clamp(1.35rem,6vw,1.7rem);
   line-height:1.8;color:#fff8ec;
   margin-top:.5rem;text-wrap:balance;
@@ -72,7 +72,7 @@
 /* لحظة راس السنة */
 .scene--hello.is-now .count{display:none}
 .scene--hello.is-now .count__label{
-  font-family:'Aref Ruqaa',serif;font-size:1.25rem;color:var(--gold-hi);
+  font-family:'Amiri',serif;font-size:1.25rem;color:var(--gold-hi);
 }
 .scene--hello.is-now .big-date{color:#fff6e2;text-shadow:0 0 60px rgba(232,201,138,.45)}
 
@@ -276,8 +276,8 @@
   display:flex;flex-direction:column;align-items:center;gap:.9rem;
 }
 .wish__label{
-  font-size:.72rem;letter-spacing:.26em;color:var(--gold);opacity:.85;
-  padding-inline-start:.26em;
+  font-size:.72rem;letter-spacing:0;color:var(--gold);opacity:.85;
+  padding-inline-start:0;
 }
 .wish__input{
   width:100%;
@@ -354,7 +354,7 @@
   position:absolute;inset-inline:7%;top:8%;
   display:flex;align-items:baseline;justify-content:space-between;gap:.7rem;
 }
-.song__title{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:1.05rem;color:var(--gold-hi)}
+.song__title{font-family:'Amiri',serif;font-weight:700;font-size:1.05rem;color:var(--gold-hi)}
 .song__artist{font-size:.76rem;color:var(--muted);letter-spacing:.06em}
 .song__moon{
   position:absolute;left:50%;top:47%;width:26%;max-width:7rem;
@@ -454,7 +454,7 @@
 }
 .endcard__line{font-family:'Amiri',serif;font-size:1.06rem;line-height:2;color:#efe3d2;text-wrap:pretty}
 .endcard__big{
-  font-family:'Aref Ruqaa',serif;font-weight:700;
+  font-family:'Amiri',serif;font-weight:700;
   font-size:clamp(1.6rem,7vw,2.05rem);line-height:1.7;
   color:var(--gold-hi);text-shadow:0 0 50px rgba(232,201,138,.4);
   margin:.3rem 0;
