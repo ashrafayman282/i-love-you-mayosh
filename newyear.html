@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06070d">
 <meta name="robots" content="noindex, nofollow">
-<title>في شي ينتظرك بين النجوم</title>
+<title>في حاجة مستنياك بين النجوم</title>
 <meta name="description" content="رسالة السنة الجديدة وصلتك">
-<meta property="og:title" content="في شي ينتظرك بين النجوم">
+<meta property="og:title" content="في حاجة مستنياك بين النجوم">
 <meta property="og:description" content="رسالة السنة الجديدة وصلتك">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
@@ -725,6 +725,72 @@ input{font:inherit;color:inherit}
 .endcard__sign{font-family:'Amiri',serif;font-size:.95rem;color:var(--muted)}
 .endcard .btn{margin-top:.9rem}
 
+/* ══════════════════════════════════════════════════════════════
+   حركة زيادة — بتشتغل بس لو المتصفح بيسمح بالحركة
+   ══════════════════════════════════════════════════════════════ */
+html.motion .scene .wrap > *{
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity .85s cubic-bezier(.22,.61,.36,1),transform .85s cubic-bezier(.22,.61,.36,1);
+}
+html.motion .scene.in .wrap > *{opacity:1;transform:none}
+html.motion .scene.in .wrap > *:nth-child(2){transition-delay:.07s}
+html.motion .scene.in .wrap > *:nth-child(3){transition-delay:.14s}
+html.motion .scene.in .wrap > *:nth-child(4){transition-delay:.21s}
+html.motion .scene.in .wrap > *:nth-child(5){transition-delay:.28s}
+html.motion .scene.in .wrap > *:nth-child(6){transition-delay:.35s}
+html.motion .scene.in .wrap > *:nth-child(7){transition-delay:.42s}
+html.motion .scene.in .wrap > *:nth-child(8){transition-delay:.49s}
+
+@media (prefers-reduced-motion: reduce){
+  html.motion .scene .wrap > *{opacity:1;transform:none;transition:none}
+}
+
+/* العدّاد التاني: الخلايا تدخل واحدة ورا التانية، والثانية تتنفس */
+html.motion .scene.in .together__cell{animation:cellIn .8s cubic-bezier(.22,.61,.36,1) both}
+html.motion .scene.in .together__cell:nth-child(2){animation-delay:.07s}
+html.motion .scene.in .together__cell:nth-child(3){animation-delay:.14s}
+html.motion .scene.in .together__cell:nth-child(4){animation-delay:.21s}
+html.motion .scene.in .together__cell:nth-child(5){animation-delay:.28s}
+html.motion .scene.in .together__cell:nth-child(6){animation-delay:.35s}
+@keyframes cellIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.together__cell--live b{animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{opacity:.86}50%{opacity:1}}
+
+/* الحلقة بتلف ببطء شديد، والنقط بتدور حواليها */
+#tickMarks{transform-origin:150px 150px;animation:dialTurn 300s linear infinite}
+@keyframes dialTurn{to{transform:rotate(360deg)}}
+.orbit-dot{animation:orb 54s linear infinite}
+#dotM{animation-duration:84s;animation-direction:reverse}
+#dotH{animation-duration:126s}
+@keyframes orb{to{transform:rotate(360deg)}}
+
+/* الفوانيس بتطفو */
+.lantern{animation:floaty 7s ease-in-out infinite}
+.lantern:nth-child(2n){animation-duration:9s;animation-delay:-2s}
+.lantern:nth-child(3n){animation-duration:11s;animation-delay:-4s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* زر التشغيل بينبض وهو مستني */
+.player__play{position:relative}
+.player__play::after{
+  content:"";position:absolute;inset:-7px;border-radius:999px;
+  border:1px solid rgba(232,201,138,.34);opacity:0;animation:ping 3.6s ease-out infinite;
+}
+.player.is-playing .player__play::after{animation:none;opacity:0}
+@keyframes ping{0%{transform:scale(.92);opacity:.55}70%{transform:scale(1.22);opacity:0}100%{opacity:0}}
+
+/* الظرف والزراير */
+.env{transition:transform .5s cubic-bezier(.22,.61,.36,1),filter .5s}
+.env:hover{transform:translateY(-3px)}
+.btn{position:relative;overflow:hidden}
+.btn::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent 22%,rgba(255,242,212,.26) 50%,transparent 78%);
+  transform:translateX(-130%);transition:transform .85s cubic-bezier(.22,.61,.36,1);
+}
+.btn:hover::after{transform:translateX(130%)}
+
 </style>
 <style>
 /* ══════════════════════════════════════════════
@@ -899,6 +965,14 @@ input{font:inherit;color:inherit}
   .scene .wrap{max-width:37rem}
 }
 
+/* ══ حركة على الشاشة الكبيرة: تنفّس هادي للوحة الفنية ══ */
+@media (min-width: 900px){
+  @keyframes artBreathe{0%,100%{filter:saturate(1) brightness(1)}50%{filter:saturate(1.06) brightness(1.07)}}
+  html.motion .art{animation:artBreathe 13s ease-in-out infinite}
+  .together__cell{transition:transform .5s cubic-bezier(.22,.61,.36,1),border-color .5s}
+  .together__cell:hover{transform:translateY(-2px)}
+}
+
 </style>
 </head>
 <body data-state="locked">
@@ -912,14 +986,14 @@ input{font:inherit;color:inherit}
 <div class="gate" id="gate">
   <div class="gate__inner">
     <p class="kicker" id="introLine">رسالة السنة الجديدة وصلتك</p>
-    <h1 class="gate__title" id="codeTitle">اكتب الرمز</h1>
+    <h1 class="gate__title" id="codeTitle">اكتبي الرمز</h1>
     <p class="gate__hint" id="codeHint">اليوم اللي بدينا فيه</p>
 
     <div class="pin" id="pin" role="img" aria-label="الرمز فاضي"></div>
     <p class="gate__wrong" id="wrong" role="alert"></p>
 
     <div class="pad" id="pad" aria-label="لوحة الأرقام"></div>
-    <p class="gate__foot" id="introTitle">في شي ينتظرك بين النجوم</p>
+    <p class="gate__foot" id="introTitle">في حاجة مستنياك بين النجوم</p>
   </div>
 </div>
 
@@ -1050,7 +1124,7 @@ input{font:inherit;color:inherit}
       <div class="wrap">
         <p class="kicker">النجوم</p>
         <h2 class="h2" id="heartTitle">تدري؟</h2>
-        <p class="hint" id="heartHint">المس النجمة اللي تلمع</p>
+        <p class="hint" id="heartHint">دوسي على النجمة اللي بتلمع</p>
 
         <svg class="const" id="const" viewBox="0 0 320 290" role="group" aria-label="قلب من عشر نجوم"></svg>
         <div class="say" id="say" aria-live="polite"><span></span></div>
@@ -1061,8 +1135,8 @@ input{font:inherit;color:inherit}
     <section class="scene scene--harp" id="s-harp" data-name="نغمة">
       <div class="wrap">
         <p class="kicker">جرّبي</p>
-        <h2 class="h2" id="harpTitle">المس النجوم</h2>
-        <p class="hint" id="harpHint">كل نجمة ليها نغمة</p>
+        <h2 class="h2" id="harpTitle">دوسي على النجوم</h2>
+        <p class="hint" id="harpHint">كل نجمة ليها نغمة، دوسي وجرّبي</p>
         <div class="harp" id="harp"></div>
       </div>
     </section>
@@ -1071,13 +1145,13 @@ input{font:inherit;color:inherit}
     <section class="scene scene--wish" id="s-wish" data-name="أمنية">
       <div class="wrap">
         <p class="kicker">أمنية</p>
-        <h2 class="h2" id="wishTitle">اكتب أمنيتك</h2>
+        <h2 class="h2" id="wishTitle">اكتبي أمنيتك</h2>
         <p class="hint" id="wishHint">النجوم بتحققها لو قلتها بصوت واطي</p>
 
         <form class="wish" id="wishForm" autocomplete="off">
           <label class="wish__label" id="wishLabel" for="wishInput">أمنيتي للسنة الجديدة</label>
-          <input class="wish__input" id="wishInput" type="text" maxlength="90" placeholder="اكتب هنا…">
-          <button class="btn" type="submit" id="wishBtn">طلّعها للسما</button>
+          <input class="wish__input" id="wishInput" type="text" maxlength="90" placeholder="اكتبي هنا…">
+          <button class="btn" type="submit" id="wishBtn">علّقيها في السما</button>
         </form>
         <div class="lanterns" id="lanterns" aria-live="polite"></div>
       </div>
@@ -1091,7 +1165,7 @@ input{font:inherit;color:inherit}
 
         <div class="song" id="song">
           <div class="song__stage" id="songStage">
-            <button class="song__poster" id="songPoster" type="button" aria-label="شغّل الأغنية">
+            <button class="song__poster" id="songPoster" type="button" aria-label="شغّلي الأغنية">
               <span class="song__aura" aria-hidden="true"></span>
               <span class="song__caption">
                 <b class="song__title" id="songName">تملي معاك</b>
@@ -1119,11 +1193,10 @@ input{font:inherit;color:inherit}
                 <svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg>
               </span>
             </button>
-            <div class="song__embed" id="songEmbed" hidden><div id="ytHost"></div></div>
           </div>
 
           <div class="player" id="player">
-            <button class="player__play" id="play" type="button" aria-label="شغّل">
+            <button class="player__play" id="play" type="button" aria-label="شغّلي الأغنية">
               <svg class="ico ico--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
               <svg class="ico ico--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 5h2.6v14H8.4zM13 5h2.6v14H13z"/></svg>
             </button>
@@ -1135,7 +1208,7 @@ input{font:inherit;color:inherit}
           </div>
         </div>
 
-        <p class="hint hint--song" id="songHint">شغّلها والقمر يدور لك</p>
+        <p class="hint hint--song" id="songHint">شغّليها، وأنا هعمل أي حاجة تقولي عليها</p>
       </div>
     </section>
 
@@ -1196,14 +1269,14 @@ window.GIFT = {
   /* ══════════════ الكلام ══════════════ */
 
   INTRO_LINE: "رسالة السنة الجديدة وصلتك",
-  INTRO_TITLE: "في شي ينتظرك بين النجوم",
-  CODE_TITLE: "اكتب الرمز",
-  CODE_HINT: "اليوم اللي بدينا فيه",
-  CODE_WRONG: "مو هذا اليوم، جرّب مرة ثانية",
+  INTRO_TITLE: "في حاجة مستنياك بين النجوم",
+  CODE_TITLE: "اكتبي الرمز",
+  CODE_HINT: "اليوم اللي بدينا فيه، ولو نسيتيه هفكرك",
+  CODE_WRONG: "مش اليوم ده، جرّبي تاني",
 
   GREET_DATE: "01 Jan 2027",
-  GREET_LINE: "فاضل شوية والسنة تتغير",
-  COUNT_CAPTION: "عدّي معايا",
+  GREET_LINE: "فاضل شوية والسنة تتغير، وأنا مستني معاك",
+  COUNT_CAPTION: "عدّي معايا واحدة واحدة",
   COUNT_CAPTION_NOW: "السنة الجديدة ابتدت",
 
   START_TITLE: "بدايتنا",
@@ -1212,39 +1285,47 @@ window.GIFT = {
 
   LETTER_TITLE: "رسالتي لك",
   LETTER: [
-    "مي، أنا مش بعرف أقول كلام كبير.",
-    "بس عارف إني بحبك، وده أسهل حاجة في الدنيا أقولها.",
-    "فاكر أول يوم شوفتك فيه. أول ديسمبر ٢٠٢٣. رجعت وأنا حاسس إن حاجة اتغيرت فيّ.",
-    "من يومها وأنا بحاول أكون أحسن معاك. مش دايماً بنجح.",
-    "بس بحاول، وبحبك وأنا بحاول.",
+    "مي، أنا مش من الناس اللي بتعرف تقول كلام كبير.",
+    "بس عارف إني بحبك، ودي أسهل حاجة في الدنيا أقولهالك.",
+    "فاكر أول يوم شوفتك فيه. أول ديسمبر ٢٠٢٣. رجعت البيت وأنا حاسس إن في حاجة اتغيرت جوّايا ومش عارف أسميها.",
+    "وقعدت أفكر كتير قبل ما أتكلم معاك. وكنت خايف، ومش خايف أقولها.",
+    "ومن يومها وأنا بحاول أكون أحسن معاك. مش دايماً بنجح، وإنتِ عارفة ده أكتر مني.",
+    "بس بحاول. وبحبك وأنا بحاول، وده الفرق كله.",
+    "اتعلمت منك حاجات كتير. اتعلمت أسمع قبل ما أرد، واتعلمت إن سكوتك مش دايماً زعل.",
+    "واتعلمت إن الواحد لما يلاقي حد يستاهل، بيشتغل على نفسه مش عليه.",
+    "إحنا اتخانقنا كتير، واتصالحنا أكتر. وكل مرة بنرجع، برجع وأنا متأكد إنك إنتِ اللي أنا عايزها.",
+    "بحب فيكي إنك بتفهميني وأنا ساكت، وإنك بتعرفي امتى تسيبيني وامتى تقربي.",
+    "وبحب صوتك الصبح، وبحب شكلك لما تكوني تعبانة ومش مهتمة، وبحب ضحكتك على حاجة تافهة.",
+    "السنة اللي فاتت علمتني إن الأيام بتمشي بسرعة، وإن الحاجة اللي تستاهل، تستاهل إن الواحد يوقف ويقولها.",
+    "فبقولها لك دلوقتي: أنا مبسوط إنك في حياتي، ومش عايز حاجة تانية.",
     "السنة الجاية مش عارف فيها إيه، ومش عايز أعرف.",
-    "عايز أعرف بس إنك هتبقي فيها.",
-    "كل سنة وأنتِ معايا يا مي."
+    "عايز أعرف بس إنك هتبقي فيها، وإننا هنعديها سوا زي اللي فاتوا.",
+    "كل سنة وأنتِ معايا يا مي. وكل سنة وأنا بختارك."
   ],
-
   HEART_TITLE: "تدري؟",
-  HEART_HINT: "المسي النجمة اللي تلمع",
+  HEART_HINT: "دوسي على النجمة اللي بتلمع",
   HEART_DONE: "المسي أي نجمة وترجع لك كلمتها",
   STARS: [
-    "تدري إني بحبك؟",
-    "ولو الزمن رجع بيا، هختارك من أول لحظة.",
+    "عارفة إني بحبك؟",
+    "ولو رجع بيا الزمن، هختارك من أول لحظة.",
     "أول مرة اتكلمنا، ما كنتش أعرف إنك هتبقي كل حاجة.",
     "إنتِ أكتر واحدة تعرف عني حاجات مبحكيهاش لحد.",
-    "وصح إحنا بنتخانق.",
-    "بس برجعلك، وإنتِ بترجعيلي. وده اللي بيهم.",
+    "وصح، إحنا بنتخانق.",
+    "بس برجعلك، وإنتِ بترجعيلي، وده اللي بيهم.",
     "بحب أقولك حاجة وأشوف وشك بيتغير.",
     "وبحب صوتك لما تكوني مبسوطة.",
     "وأكتر حاجة بحبها فيكي: إنك بتفهميني وأنا ساكت.",
-    "كل سنة وأنتِ معايا."
+    "بحب طريقتك لما تزهقي مني وتفضلي تتكلمي.",
+    "وبحب إنك بتفتكري فيّ في حاجات صغيرة مكنتش هطلبها.",
+    "كل سنة وأنتِ معايا، وكل سنة وأنا بختارك."
   ],
-
   HARP_TITLE: "المسي النجوم",
-  HARP_HINT: "كل نجمة ليها نغمة",
+  HARP_HINT: "دوسي على أي نجمة، كل واحدة ليها نغمة",
   HARP_NOTES: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25],
 
   WISH_TITLE: "اكتبي أمنيتك",
-  WISH_HINT: "النجوم بتحققها لو قلتها بصوت واطي",
-  WISH_LABEL: "أمنيتي للسنة الجديدة",
+  WISH_HINT: "النجوم بتحققها لو قلتيها بصوت واطي",
+  WISH_LABEL: "أمنيتي للسنة الجديدة، واكتبيها بجد",
   WISH_PLACEHOLDER: "اكتبي هنا…",
   WISH_BTN: "علّقيها في السما",
 
@@ -1253,10 +1334,11 @@ window.GIFT = {
   SONG_NAME: "تملي معاك",
   SONG_ARTIST: "عمرو دياب",
   SONG_YT: "EgmXTmj62ic",
-  SONG_HINT: "شغّلها والقمر يدور لك",
+  SONG_URL: "https://archive.org/download/Album_AmrDiab_Tamally_Maak/Tamally_Maak.mp3",
+  SONG_HINT: "شغّليها، وأنا هعمل أي حاجة تقولي عليها",
 
   END_TITLE: "نجمة أخيرة",
-  END_OPEN: "افتحي الظرف",
+  END_OPEN: "افتحي الظرف، فيه حاجة صغيرة",
   END_LINE: "أنا مش عايز حاجة من السنة الجديدة.",
   END_LINE2: "إنتِ كفاية.",
   END_AGAIN: "من الأول تاني"
@@ -1913,25 +1995,19 @@ window.Scenes = (function () {
     });
   }
 
-  /* ══════════ ٧ · الأغنية (مشغّل يوتيوب الرسمي) ══════════ */
+  /* ══════════ ٧ · الأغنية (ملف صوت على الموقع، من غير مشغّل يوتيوب) ══════════ */
   var fillEl = $("#fill"), knobEl = $("#knob"), barEl = $("#bar"), tNow = $("#tNow"), tAll = $("#tAll");
-  var playerEl = $("#player"), songEl = $("#song"), posterEl = $("#songPoster"), embedEl = $("#songEmbed");
-  var ytPlayer = null, ytReady = false, apiRequested = false, ticker = 0, failed = false;
+  var playerEl = $("#player"), songEl = $("#song"), posterEl = $("#songPoster");
+  var audioEl = null, ticker = 0, failed = false;
 
   function mmss(t) {
     t = Math.max(0, Math.floor(t || 0));
     return Math.floor(t / 60) + ":" + pad2(t % 60);
   }
 
-  function ytState() {
-    try { return ytPlayer && ytReady ? ytPlayer.getPlayerState() : -1; } catch (e) { return -1; }
-  }
-
   function paintProgress() {
-    var d = 0, c = 0;
-    try {
-      if (ytPlayer && ytReady) { d = ytPlayer.getDuration() || 0; c = ytPlayer.getCurrentTime() || 0; }
-    } catch (e) {}
+    var d = audioEl && isFinite(audioEl.duration) ? audioEl.duration : 0;
+    var c = audioEl ? audioEl.currentTime || 0 : 0;
     var p = d ? Math.min(1, c / d) : 0;
     if (fillEl) fillEl.style.width = (p * 100).toFixed(2) + "%";
     if (knobEl) knobEl.style.left = (p * 100).toFixed(2) + "%";
@@ -1943,100 +2019,70 @@ window.Scenes = (function () {
   function setPlaying(on) {
     if (songEl) songEl.classList.toggle("is-playing", on);
     if (playerEl) playerEl.classList.toggle("is-playing", on);
+    var btn = $("#play");
+    if (btn) btn.setAttribute("aria-label", on ? "وقّفي الأغنية" : "شغّلي الأغنية");
   }
 
-  function plainEmbed() {
-    if (failed) return;
-    failed = true;
-    if (!embedEl) return;
-    embedEl.hidden = false;
-    embedEl.innerHTML = "";
-    var f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + G.SONG_YT +
-      "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
-    f.title = (G.SONG_NAME || "") + " — " + (G.SONG_ARTIST || "");
-    f.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
-    f.setAttribute("allowfullscreen", "");
-    embedEl.appendChild(f);
-    if (posterEl) posterEl.hidden = true;
-    setPlaying(true);
-  }
-
-  function loadApi(cb) {
-    if (window.YT && window.YT.Player) { cb(); return; }
-    var prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = function () {
-      if (typeof prev === "function") { try { prev(); } catch (e) {} }
-      cb();
-    };
-    if (!apiRequested) {
-      apiRequested = true;
-      var tag = document.createElement("script");
-      tag.src = "https://www.youtube.com/iframe_api";
-      tag.onerror = plainEmbed;
-      document.head.appendChild(tag);
-    }
-    setTimeout(function () { if (!(window.YT && window.YT.Player)) plainEmbed(); }, 7000);
+  function buildAudio() {
+    if (audioEl) return audioEl;
+    if (failed || !G.SONG_URL) return null;
+    var a = document.createElement("audio");
+    a.preload = "metadata";
+    a.src = G.SONG_URL;
+    a.setAttribute("playsinline", "");
+    a.style.display = "none";
+    a.addEventListener("loadedmetadata", paintProgress);
+    a.addEventListener("timeupdate", paintProgress);
+    a.addEventListener("play", function () { setPlaying(true); });
+    a.addEventListener("pause", function () { setPlaying(false); });
+    a.addEventListener("ended", function () { setPlaying(false); paintProgress(); });
+    a.addEventListener("error", function () {
+      failed = true; setPlaying(false);
+      if (playerEl) playerEl.classList.add("is-quiet");
+    });
+    document.body.appendChild(a);
+    audioEl = a;
+    return a;
   }
 
   function startSong() {
-    if (failed) return;
-    if (ytPlayer) { if (ytReady) { try { ytPlayer.playVideo(); } catch (e) {} } return; }
-    if (embedEl) embedEl.hidden = false;
-    if (posterEl) posterEl.hidden = true;
-    setPlaying(true);
-    loadApi(function () {
-      if (ytPlayer || failed) return;
-      try {
-        ytPlayer = new window.YT.Player("ytHost", {
-          videoId: G.SONG_YT,
-          playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1, origin: location.origin },
-          events: {
-            onReady: function (e) { ytReady = true; try { e.target.playVideo(); } catch (err) {} paintProgress(); },
-            onStateChange: function (e) { setPlaying(e.data === 1); paintProgress(); },
-            onError: plainEmbed
-          }
-        });
-      } catch (e) { plainEmbed(); }
-      window.__ytPlayer = ytPlayer;
-    });
+    var a = buildAudio();
+    if (!a) return;
+    var p = a.play();
+    if (p && p.catch) p.catch(function () { setPlaying(false); });
   }
 
   function toggleSong() {
-    if (failed) return;
-    if (!ytPlayer) { startSong(); return; }
-    if (!ytReady) return;
-    var st = ytState();
-    if (st === 1) { try { ytPlayer.pauseVideo(); } catch (e) {} }
-    else { try { ytPlayer.playVideo(); } catch (e) {} }
+    var a = audioEl || buildAudio();
+    if (!a) return;
+    if (a.paused) startSong(); else a.pause();
+  }
+
+  function seekTo(p) {
+    if (!audioEl || !isFinite(audioEl.duration) || !audioEl.duration) { startSong(); return; }
+    audioEl.currentTime = Math.min(audioEl.duration - 1, Math.max(0, p * audioEl.duration));
+    paintProgress();
   }
 
   function initSong() {
-    if (!G.SONG_YT) return;
-    if (posterEl) posterEl.addEventListener("click", startSong);
+    if (!G.SONG_URL) return;
+    if (posterEl) posterEl.addEventListener("click", function () {
+      if (audioEl && !audioEl.paused) audioEl.pause(); else startSong();
+    });
     if (playerEl) {
       var btn = $("#play");
       if (btn) btn.addEventListener("click", toggleSong);
     }
     if (barEl) {
-      var seekTo = function (clientX) {
-        if (!ytPlayer || !ytReady) { startSong(); return; }
+      barEl.addEventListener("click", function (e) {
         var r = barEl.getBoundingClientRect();
-        var p = Math.min(0.999, Math.max(0, (clientX - r.left) / r.width));
-        var d = 0;
-        try { d = ytPlayer.getDuration() || 0; } catch (e) {}
-        if (d) { try { ytPlayer.seekTo(p * d, true); } catch (e) {} }
-        paintProgress();
-      };
-      barEl.addEventListener("click", function (e) { seekTo(e.clientX); });
+        seekTo(Math.min(0.999, Math.max(0, (e.clientX - r.left) / r.width)));
+      });
       barEl.addEventListener("keydown", function (e) {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
         e.preventDefault();
-        if (!ytPlayer || !ytReady) return;
-        var d = 0, c = 0;
-        try { d = ytPlayer.getDuration() || 0; c = ytPlayer.getCurrentTime() || 0; } catch (err) {}
-        if (!d) return;
-        try { ytPlayer.seekTo(Math.min(d - 1, Math.max(0, c + (e.key === "ArrowRight" ? 5 : -5))), true); } catch (err) {}
+        if (!audioEl || !isFinite(audioEl.duration)) return;
+        audioEl.currentTime = Math.min(audioEl.duration - 1, Math.max(0, audioEl.currentTime + (e.key === "ArrowRight" ? 5 : -5)));
         paintProgress();
       });
     }
@@ -2064,6 +2110,23 @@ window.Scenes = (function () {
 
   /* ══════════ تشغيل ══════════ */
   function start() {
+    if (!reduce) {
+      document.documentElement.classList.add("motion");
+      var scs = document.querySelectorAll(".scene");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("in"); });
+        }, { rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
+        for (var si = 0; si < scs.length; si++) io.observe(scs[si]);
+      } else {
+        for (var sj = 0; sj < scs.length; sj++) scs[sj].classList.add("in");
+      }
+      setTimeout(function () {
+        for (var sk = 0; sk < scs.length; sk++) {
+          if (scs[sk].getBoundingClientRect().top < innerHeight) scs[sk].classList.add("in");
+        }
+      }, 1400);
+    }
     tickCount();
     tickSince();
     tickTogether();
