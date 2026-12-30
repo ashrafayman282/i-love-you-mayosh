@@ -100,14 +100,9 @@
 .orbit-dot--c circle{fill:var(--rose);opacity:.9}
 .orbit-dot{transform-origin:150px 150px}
 
-.clock__core{position:relative;display:flex;flex-direction:column;align-items:center;gap:0}
-.clock__core b{
-  font-family:'Amiri',serif;font-weight:700;
-  font-size:clamp(3.1rem,15vw,4rem);line-height:1.05;
-  color:#fff8ec;font-variant-numeric:tabular-nums;
-  text-shadow:0 0 44px rgba(232,201,138,.3);
-}
-.clock__core span{font-size:.9rem;color:var(--muted);margin-top:.2rem}
+.clock__core{position:relative;display:grid;place-items:center;width:46%;aspect-ratio:1}
+.clock__star{width:34%;height:34%;fill:var(--gold);filter:drop-shadow(0 0 18px rgba(232,201,138,.55));animation:starBeat 6s ease-in-out infinite}
+@keyframes starBeat{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.12);opacity:1}}
 .clock::before{
   content:"";position:absolute;inset:16%;border-radius:50%;
   background:radial-gradient(circle,rgba(232,201,138,.10),transparent 68%);
@@ -128,7 +123,44 @@
   margin-top:1.2rem;opacity:.92;
 }
 
-/* ══════════════ ٣ · الرسالة ══════════════ */
+
+/* ══════════════ ٣ · بقالنا مع بعض ══════════════ */
+.together__from{
+  font-family:'Amiri',serif;font-size:1rem;color:var(--muted);margin-top:.3rem;
+}
+.together__from .num{color:var(--gold)}
+.together{
+  width:100%;max-width:22rem;
+  margin-top:1.9rem;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--line);
+  border-radius:2px;
+  background:linear-gradient(180deg,rgba(232,201,138,.045),rgba(232,201,138,0));
+  overflow:hidden;
+}
+.together__cell{
+  padding:1rem .3rem .85rem;
+  display:flex;flex-direction:column;align-items:center;gap:.15rem;
+  border-inline-start:1px solid var(--line);
+  border-block-start:1px solid var(--line);
+}
+.together__cell:nth-child(3n+1){border-inline-start:0}
+.together__cell:nth-child(-n+3){border-block-start:0}
+.together__cell b{
+  font-family:'Amiri',serif;font-weight:700;
+  font-size:clamp(1.6rem,7.4vw,2rem);line-height:1.15;
+  color:#fff6e6;
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
+}
+.together__cell span{font-size:.68rem;color:var(--muted);letter-spacing:0}
+.together__cell--live b{color:var(--gold-hi)}
+.together__cell--live b{animation:blip 2s ease-in-out infinite}
+@keyframes blip{0%,100%{opacity:1}50%{opacity:.55}}
+.together__note{
+  margin-top:1.1rem;font-family:'Amiri',serif;font-size:.95rem;color:var(--muted);
+}
+
+/* ══════════════ ٤ · الرسالة ══════════════ */
 .letter{margin-top:1.6rem;text-align:start;align-self:stretch}
 .letter p{
   font-family:'Amiri',serif;
@@ -157,7 +189,7 @@
 .sign__line{width:3.6rem;height:1.2rem;stroke:rgba(232,201,138,.4);stroke-width:1;fill:none}
 .sign__heart{width:1.25rem;height:1.15rem;fill:var(--rose);filter:drop-shadow(0 0 8px rgba(217,140,134,.5))}
 
-/* ══════════════ ٤ · النجوم ══════════════ */
+/* ══════════════ ٥ · النجوم ══════════════ */
 .const{
   width:100%;max-width:21rem;height:auto;
   margin-top:1.1rem;overflow:visible;
@@ -206,7 +238,7 @@
 }
 .say.on span{opacity:1;transform:none}
 
-/* ══════════════ ٥ · النجوم بتعزف ══════════════ */
+/* ══════════════ ٦ · النجوم بتعزف ══════════════ */
 .harp{
   position:relative;
   width:100%;max-width:24rem;aspect-ratio:1/.62;
@@ -238,7 +270,7 @@
 }
 .harp__line path{fill:none;stroke:rgba(232,201,138,.14);stroke-width:.8;stroke-dasharray:1 5}
 
-/* ══════════════ ٦ · الأمنية ══════════════ */
+/* ══════════════ ٧ · الأمنية ══════════════ */
 .wish{
   width:100%;max-width:22rem;margin-top:1.5rem;
   display:flex;flex-direction:column;align-items:center;gap:.9rem;
@@ -283,7 +315,7 @@
   to{opacity:1;transform:none}
 }
 
-/* ══════════════ ٧ · الأغنية ══════════════ */
+/* ══════════════ ٨ · الأغنية ══════════════ */
 .song{
   position:relative;width:100%;max-width:26rem;
   margin-top:1.9rem;
@@ -395,7 +427,7 @@
 .player__time bdi:first-child{color:#efe3d2}
 .hint--song{margin-top:1.2rem;font-size:.95rem;min-height:1.6rem}
 
-/* ══════════════ ٨ · الختام ══════════════ */
+/* ══════════════ ٩ · الختام ══════════════ */
 .env{
   position:relative;margin-top:1.8rem;
   width:min(66vw,15rem);
