@@ -86,3 +86,5 @@ window.GIFT = {
   END_LINE2: "إنتِ كفاية.",
   END_AGAIN: "من الأول تاني"
 };
+
+/* build trigger */
