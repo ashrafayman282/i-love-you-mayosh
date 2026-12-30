@@ -349,7 +349,8 @@ window.Scenes = (function () {
   }
 
   function startSong() {
-    if (ytPlayer || failed) { toggleSong(); return; }
+    if (failed) return;
+    if (ytPlayer) { if (ytReady) { try { ytPlayer.playVideo(); } catch (e) {} } return; }
     if (embedEl) embedEl.hidden = false;
     if (posterEl) posterEl.hidden = true;
     setPlaying(true);
@@ -372,7 +373,8 @@ window.Scenes = (function () {
 
   function toggleSong() {
     if (failed) return;
-    if (!ytPlayer || !ytReady) { startSong(); return; }
+    if (!ytPlayer) { startSong(); return; }
+    if (!ytReady) return;
     var st = ytState();
     if (st === 1) { try { ytPlayer.pauseVideo(); } catch (e) {} }
     else { try { ytPlayer.playVideo(); } catch (e) {} }
