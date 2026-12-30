@@ -366,6 +366,7 @@ window.Scenes = (function () {
           }
         });
       } catch (e) { plainEmbed(); }
+      window.__ytPlayer = ytPlayer;
     });
   }
 
