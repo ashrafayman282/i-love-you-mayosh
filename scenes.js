@@ -10,19 +10,43 @@ window.Scenes = (function () {
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
   /* ══════════ ١ · العد التنازلي ══════════ */
-  var target = Date.parse(G.NEW_YEAR);
+  function nextNewYear(now) {
+    var y = now.getFullYear();
+    var t = new Date(y, 0, 1, 0, 0, 0, 0);
+    if (now.getTime() >= t.getTime()) t = new Date(y + 1, 0, 1, 0, 0, 0, 0);
+    return t;
+  }
+  var targetDate = nextNewYear(new Date());
+  var target = targetDate.getTime();
   var rangOnce = false;
+  window.__nextNewYear = nextNewYear;
+
+  function paintYear() {
+    var y = String(targetDate.getFullYear());
+    var pd = document.getElementById("panelDate");
+    if (pd) pd.textContent = "01 · 01 · " + y;
+    var gd = document.getElementById("greetDate");
+    if (gd) gd.textContent = "01 Jan " + y;
+    var hk = document.getElementById("helloKicker");
+    if (hk) hk.textContent = "رسالة السنة الجديدة " + y;
+    var ar = document.getElementById("count");
+    if (ar) ar.setAttribute("aria-label", "الوقت الفاضل لأول دقيقة من سنة " + y);
+  }
+  paintYear();
   var cD = $("#cD"), cH = $("#cH"), cM = $("#cM"), cS = $("#cS");
   var countLabel = $("#countLabel"), helloScene = $("#s-hello");
 
   function tickCount() {
     var left = target - Date.now();
     if (left <= 0) {
-      left = 0;
+      targetDate = nextNewYear(new Date());
+      target = targetDate.getTime();
+      paintYear();
+      left = Math.max(0, target - Date.now());
       if (!rangOnce) {
         rangOnce = true;
         helloScene.classList.add("is-now");
-        countLabel.textContent = "السنة الجديدة ابتدت";
+        countLabel.textContent = G.COUNT_CAPTION_NOW || "السنة الجديدة ابتدت";
         if (window.Burst) window.Burst.celebrate();
       }
     }
