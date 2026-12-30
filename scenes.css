@@ -138,8 +138,11 @@
   margin-bottom:1.05rem;
   text-wrap:pretty;
 }
+.letter p{
+  letter-spacing:normal;word-spacing:normal;text-align:start;
+}
 .letter p:first-child{
-  font-family:'Aref Ruqaa',serif;font-size:1.22em;line-height:1.95;color:#fff3dd;
+  font-size:1.08em;line-height:2.05;color:#fff3dd;
 }
 .letter .w{opacity:.13;transition:opacity .9s var(--ease)}
 .letter .w.on{opacity:1}
