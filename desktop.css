@@ -169,3 +169,11 @@
   .scene{padding:8rem 6rem 7rem calc(6rem + 2px)}
   .scene .wrap{max-width:37rem}
 }
+
+/* ══ حركة على الشاشة الكبيرة: تنفّس هادي للوحة الفنية ══ */
+@media (min-width: 900px){
+  @keyframes artBreathe{0%,100%{filter:saturate(1) brightness(1)}50%{filter:saturate(1.06) brightness(1.07)}}
+  html.motion .art{animation:artBreathe 13s ease-in-out infinite}
+  .together__cell{transition:transform .5s cubic-bezier(.22,.61,.36,1),border-color .5s}
+  .together__cell:hover{transform:translateY(-2px)}
+}
