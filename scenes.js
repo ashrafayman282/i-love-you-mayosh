@@ -417,6 +417,7 @@ window.Scenes = (function () {
         paintProgress();
       });
     }
+    buildAudio();
     clearInterval(ticker);
     ticker = setInterval(paintProgress, 500);
     paintProgress();
