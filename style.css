@@ -73,14 +73,14 @@ input{font:inherit;color:inherit}
   font-family:'Almarai',sans-serif;
   font-weight:400;
   font-size:.72rem;
-  letter-spacing:.32em;
+  letter-spacing:0;
   color:var(--gold);
   opacity:.85;
   text-transform:none;
-  padding-inline-start:.32em;
+  padding-inline-start:0;
 }
 .h2{
-  font-family:'Aref Ruqaa',serif;
+  font-family:'Amiri',serif;
   font-weight:700;
   font-size:clamp(2.05rem,8.6vw,2.7rem);
   line-height:1.62;
@@ -130,7 +130,7 @@ input{font:inherit;color:inherit}
 .gate__inner{width:100%;max-width:24rem;display:flex;flex-direction:column;align-items:center}
 
 .gate__title{
-  font-family:'Aref Ruqaa',serif;font-weight:700;
+  font-family:'Amiri',serif;font-weight:700;
   font-size:clamp(2.5rem,12vw,3.4rem);
   line-height:1.42;
   color:#fff8ec;
