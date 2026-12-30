@@ -422,12 +422,8 @@ input{font:inherit;color:inherit}
 }
 .together__cell span{font-size:.68rem;color:var(--muted);letter-spacing:0}
 .together__cell--live b{color:var(--gold-hi)}
-.together__cell--live b::after{
-  content:"";display:inline-block;width:4px;height:4px;border-radius:50%;
-  background:var(--gold);margin-inline-start:.28em;vertical-align:middle;
-  animation:blip 1s steps(2,end) infinite;
-}
-@keyframes blip{50%{opacity:.15}}
+.together__cell--live b{animation:blip 2s ease-in-out infinite}
+@keyframes blip{0%,100%{opacity:1}50%{opacity:.55}}
 .together__note{
   margin-top:1.1rem;font-family:'Amiri',serif;font-size:.95rem;color:var(--muted);
 }
@@ -1032,7 +1028,7 @@ input{font:inherit;color:inherit}
           <div class="together__cell"><b id="tD">0</b><span>يوم</span></div>
           <div class="together__cell"><b id="tH">0</b><span>ساعة</span></div>
           <div class="together__cell"><b id="tMi">0</b><span>دقيقة</span></div>
-          <div class="together__cell together__cell--live"><b id="tS">0</b><span>ثانية</span></div>
+          <div class="together__cell together__cell--live"><b id="tS">00</b><span>ثانية</span></div>
         </div>
 
         <p class="together__note">كل ثانية منهم بتزيد، ومش بترجع</p>
@@ -1633,7 +1629,7 @@ window.Scenes = (function () {
 
   /* ══════════ ٢ · بدايتنا ══════════ */
   var startAt = Date.parse(G.START_DATE);
-  var daysBig = $("#daysBig"), tickH = $("#tickH"), tickM = $("#tickM"), tickS = $("#tickS"), spanEl = $("#spanText");
+  var daysBig = $("#daysBig"), spanEl = $("#spanText");
   var dotS = $("#dotS"), dotM = $("#dotM"), dotH = $("#dotH");
 
   (function placeDots() {
@@ -1687,12 +1683,9 @@ window.Scenes = (function () {
     var h = Math.floor(ms / 3600000) % 24;
     var m = Math.floor(ms / 60000) % 60;
     var s = Math.floor(ms / 1000) % 60;
-    daysBig.textContent = totalDays;
-    tickH.textContent = h;
-    tickM.textContent = m;
-    tickS.textContent = s;
+    if (daysBig) daysBig.textContent = totalDays;
     var st = spanText(new Date(startAt), now);
-    if (spanEl.textContent !== st) spanEl.textContent = st;
+    if (spanEl && spanEl.textContent !== st) spanEl.textContent = st;
     var sa = s / 60 * 360, ma = (m + s / 60) / 60 * 360, ha = (h + m / 60) / 24 * 360;
     dotS.style.transform = "rotate(" + sa + "deg)";
     dotM.style.transform = "rotate(" + ma + "deg)";
